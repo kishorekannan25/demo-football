@@ -2,7 +2,7 @@
 
 A small football game that runs in the browser. Pass the ball around, get it to your forwards, and score.
 
-**Play it here:** _(add the live link once it's published)_
+**Play it here:** https://kishorekannan25.github.io/demo-football/
 
 ## Why I built it
 

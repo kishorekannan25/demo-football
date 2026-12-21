@@ -58,7 +58,27 @@ body.replaying::before, body.replaying::after { height: 9vh; }
 @keyframes blink { 50% { opacity: .2; } }
 @media (max-width: 640px) { .controls { top: 60px; left: 16px; justify-content: flex-start; } .tip { width: calc(100% - 32px); font-size: 13px; } .badge { top: 104px; } .bug span { padding: 5px 8px; font-size: 12px; } .flash b { font-size: 22px; } .call b { font-size: 20px; } .call.goal b { font-size: 28px; } }
 .rotate { display: none; }
-@media (orientation: portrait) and (max-width: 640px) { .rotate { display: block; position: fixed; left: 50%; bottom: 64px; translate: -50% 0; width: max-content; max-width: calc(100% - 32px); padding: 6px 12px; background: #c8323ae6; font-size: 12px; font-weight: 700; text-align: center; z-index: 2; } }
+@media (orientation: portrait) and (max-width: 640px) { .rotate { display: block; position: fixed; left: 50%; top: 112px; translate: -50% 0; width: max-content; max-width: calc(100% - 32px); padding: 6px 12px; background: #c8323ae6; font-size: 12px; font-weight: 700; text-align: center; z-index: 2; } }
+
+/* Phones held sideways: a short screen, so everything on top gets smaller. */
+@media (max-height: 500px) {
+    .bug { top: 8px; left: 8px; }
+    .bug span { padding: 4px 8px; font-size: 12px; }
+    .controls { top: 8px; right: 8px; gap: 6px; }
+    .controls button { font-size: 11px; padding: 5px 9px; }
+    .call { top: 46px; }
+    .call b { font-size: 16px; padding: 4px 10px; }
+    .call span { font-size: 11px; padding: 4px 8px; }
+    .call.goal b { font-size: 20px; }
+    .call.goal span { font-size: 13px; }
+    .flash { bottom: 46px; }
+    .flash b { font-size: 18px; padding: 6px 12px; }
+    .flash span { font-size: 11px; padding: 6px 10px; }
+    .flash canvas { width: 36px; height: 36px; }
+    .tip { bottom: 8px; padding: 5px 10px; font-size: 12px; }
+    .badge { top: 40px; left: 8px; padding: 3px 8px; font-size: 11px; }
+    .skip { font-size: 11px; }
+}
 </style>
 </head>
 <body>
