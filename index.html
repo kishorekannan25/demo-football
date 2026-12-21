@@ -67,6 +67,7 @@ body.replaying::before, body.replaying::after { height: 9vh; }
     .controls { top: 8px; right: 8px; gap: 6px; }
     .controls button { font-size: 11px; padding: 5px 9px; }
     .call { top: 46px; }
+    .call.minor { display: none; } /* no caption for every pass on a small screen */
     .call b { font-size: 16px; padding: 4px 10px; }
     .call span { font-size: 11px; padding: 4px 8px; }
     .call.goal b { font-size: 20px; }
@@ -497,20 +498,20 @@ function say(text, excited = false) {
 }
 
 // The big caption, e.g. "GERRARD | LONG BALL". Re-adding the class restarts its animation.
-function callout(name, action, big = false) {
+function callout(name, action, big = false, minor = false) {
     const el = $('call');
     $('callName').textContent = name;
     $('callAction').textContent = action;
     el.className = 'call';
     void el.offsetWidth;
-    el.className = big ? 'call show goal' : 'call show';
+    el.className = (big ? 'call show goal' : 'call show') + (minor ? ' minor' : '');
 }
 
 function announcePass(from, to, lofted) {
     const cross = lofted && from.y < 24 && Math.abs(from.x - 34) > 16;
     const a = short(from), b = short(to);
     lastPasser = from;
-    callout(tagOf(from), cross ? 'CROSS' : lofted ? 'LONG BALL' : 'PASS');
+    callout(tagOf(from), cross ? 'CROSS' : lofted ? 'LONG BALL' : 'PASS', false, true);
     if (cross) say(pick([`${a} whips it in!`, `${a}, the cross!`, `In comes the cross from ${a}!`]), true);
     else if (lofted) say(pick([`${a}, a long ball for ${b}.`, `${a} picks out ${b}!`, `Lovely ball from ${a}.`]));
     else say(pick([`${a} to ${b}.`, `${a} finds ${b}.`, `${a}, simple ball to ${b}.`]));
